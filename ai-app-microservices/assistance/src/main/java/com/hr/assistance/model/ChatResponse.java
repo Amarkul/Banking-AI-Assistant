@@ -1,0 +1,9 @@
+package com.hr.assistance.model;
+
+import java.util.List;
+
+public record ChatResponse(
+        String answer,
+        List<SourceResponse> sources
+) {
+}

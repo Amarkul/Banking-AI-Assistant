@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: chat-service
+  profiles:
+    active:
+      - dev
+  mongodb:
+    uri: mongodb://localhost:27017/AI_LAB
+
+
+server:
+  port: 7071
+
+

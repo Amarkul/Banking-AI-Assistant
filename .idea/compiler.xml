@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="chat-service" />
+        <module name="rag-service" />
+        <module name="mcp-server" />
+        <module name="assistance" />
+        <module name="eureka-server" />
+        <module name="ai-service" />
+        <module name="notification-service" />
+        <module name="agent-service" />
+        <module name="tool-service" />
+        <module name="api-gateway" />
+        <module name="transaction-service" />
+        <module name="client" />
+        <module name="memory-service" />
+        <module name="account-service" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="account-service" options="-parameters" />
+      <module name="agent-service" options="-parameters" />
+      <module name="ai-service" options="-parameters" />
+      <module name="api-gateway" options="-parameters" />
+      <module name="assistance" options="-parameters" />
+      <module name="chat-service" options="-parameters" />
+      <module name="client" options="-parameters" />
+      <module name="eureka-server" options="-parameters" />
+      <module name="mcp-server" options="-parameters" />
+      <module name="memory-service" options="-parameters" />
+      <module name="notification-service" options="-parameters" />
+      <module name="rag-service" options="-parameters" />
+      <module name="tool-service" options="-parameters" />
+      <module name="transaction-service" options="-parameters" />
+    </option>
+  </component>
+</project>

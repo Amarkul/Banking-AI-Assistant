@@ -1,0 +1,162 @@
+﻿eureka-server    | 
+eureka-server    |   .   ____          _            __ _ _
+eureka-server    |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+eureka-server    | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+eureka-server    |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+eureka-server    |   '  |____| .__|_| |_|_| |_\__, | / / / /
+eureka-server    |  =========|_|==============|___/=/_/_/_/
+eureka-server    |  :: Spring Boot ::                (v3.1.5)
+eureka-server    | 
+eureka-server    | 2026-07-01T18:42:28.454Z  INFO 1 --- [           main] c.b.eureka.EurekaServerApplication       : Starting EurekaServerApplication v1.0.0 using Java 17.0.19 with PID 1 (/app/app.jar started by root in /app)
+eureka-server    | 2026-07-01T18:42:28.488Z  INFO 1 --- [           main] c.b.eureka.EurekaServerApplication       : The following 1 profile is active: "docker"
+eureka-server    | 2026-07-01T18:42:57.041Z  INFO 1 --- [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=17dac683-b29f-363c-809c-1ba5ec5b2730
+eureka-server    | 2026-07-01T18:43:06.236Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8761 (http)
+eureka-server    | 2026-07-01T18:43:06.352Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+eureka-server    | 2026-07-01T18:43:06.352Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.15]
+eureka-server    | 2026-07-01T18:43:08.005Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+eureka-server    | 2026-07-01T18:43:08.019Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 38635 ms
+eureka-server    | 2026-07-01T18:43:25.896Z  INFO 1 --- [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON encoding codec LegacyJacksonJson
+eureka-server    | 2026-07-01T18:43:25.923Z  INFO 1 --- [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON decoding codec LegacyJacksonJson
+eureka-server    | 2026-07-01T18:43:28.689Z  INFO 1 --- [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML encoding codec XStreamXml
+eureka-server    | 2026-07-01T18:43:28.690Z  INFO 1 --- [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML decoding codec XStreamXml
+eureka-server    | 2026-07-01T18:43:50.000Z  WARN 1 --- [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+eureka-server    | 2026-07-01T18:43:50.886Z  INFO 1 --- [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+eureka-server    | 2026-07-01T18:43:51.656Z  INFO 1 --- [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+eureka-server    | 2026-07-01T18:43:51.693Z  INFO 1 --- [           main] com.netflix.discovery.DiscoveryClient    : Client configured to neither register nor query for data.
+eureka-server    | 2026-07-01T18:43:51.940Z  INFO 1 --- [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1782931431935 with initial instances count: 0
+eureka-server    | 2026-07-01T18:43:52.642Z  INFO 1 --- [           main] c.n.eureka.DefaultEurekaServerContext    : Initializing ...
+eureka-server    | 2026-07-01T18:43:52.647Z  WARN 1 --- [           main] c.n.eureka.cluster.PeerEurekaNodes       : The replica size seems to be empty. Check the route 53 DNS Registry
+eureka-server    | 2026-07-01T18:43:53.140Z  INFO 1 --- [           main] c.n.e.registry.AbstractInstanceRegistry  : Finished initializing remote region registries. All known remote regions: []
+eureka-server    | 2026-07-01T18:43:53.173Z  INFO 1 --- [           main] c.n.eureka.DefaultEurekaServerContext    : Initialized
+eureka-server    | 2026-07-01T18:43:53.420Z  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoint(s) beneath base path '/actuator'
+eureka-server    | 2026-07-01T18:43:54.464Z  INFO 1 --- [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application EUREKA-SERVER with eureka with status UP
+eureka-server    | 2026-07-01T18:43:54.888Z  INFO 1 --- [       Thread-9] o.s.c.n.e.server.EurekaServerBootstrap   : isAws returned false
+eureka-server    | 2026-07-01T18:43:54.947Z  INFO 1 --- [       Thread-9] o.s.c.n.e.server.EurekaServerBootstrap   : Initialized server context
+eureka-server    | 2026-07-01T18:43:54.950Z  INFO 1 --- [       Thread-9] c.n.e.r.PeerAwareInstanceRegistryImpl    : Got 1 instances from neighboring DS node
+eureka-server    | 2026-07-01T18:43:54.950Z  INFO 1 --- [       Thread-9] c.n.e.r.PeerAwareInstanceRegistryImpl    : Renew threshold is: 1
+eureka-server    | 2026-07-01T18:43:54.991Z  INFO 1 --- [       Thread-9] c.n.e.r.PeerAwareInstanceRegistryImpl    : Changing status to UP
+eureka-server    | 2026-07-01T18:43:55.581Z  INFO 1 --- [       Thread-9] e.s.EurekaServerInitializerConfiguration : Started Eureka Server
+eureka-server    | 2026-07-01T18:43:56.072Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8761 (http) with context path ''
+eureka-server    | 2026-07-01T18:43:56.082Z  INFO 1 --- [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8761
+eureka-server    | 2026-07-01T18:43:56.660Z  INFO 1 --- [           main] c.b.eureka.EurekaServerApplication       : Started EurekaServerApplication in 96.176 seconds (process running for 108.464)
+eureka-server    | 2026-07-01T18:45:01.426Z  INFO 1 --- [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+account-service  | 
+account-service  | Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+account-service  | 2026-07-01T18:44:09.465Z ERROR 1 --- [           main] o.s.boot.SpringApplication               : Application run failed
+account-service  | 
+account-service  | org.springframework.context.ApplicationContextException: Unable to start web server
+account-service  | 	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:164) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:610) ~[spring-context-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:738) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:440) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:316) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1306) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1295) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at com.banking.account.AccountServiceApplication.main(AccountServiceApplication.java:12) ~[classes!/:1.0.0]
+account-service  | 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+account-service  | 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+account-service  | 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+account-service  | 	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+account-service  | 	at org.springframework.boot.loader.MainMethodRunner.run(MainMethodRunner.java:49) ~[app.jar:1.0.0]
+account-service  | 	at org.springframework.boot.loader.Launcher.launch(Launcher.java:95) ~[app.jar:1.0.0]
+account-service  | 	at org.springframework.boot.loader.Launcher.launch(Launcher.java:58) ~[app.jar:1.0.0]
+account-service  | 	at org.springframework.boot.loader.JarLauncher.main(JarLauncher.java:65) ~[app.jar:1.0.0]
+account-service  | Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat
+account-service  | 	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:142) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.<init>(TomcatWebServer.java:104) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory.getTomcatWebServer(TomcatServletWebServerFactory.java:489) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory.getWebServer(TomcatServletWebServerFactory.java:211) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.createWebServer(ServletWebServerApplicationContext.java:183) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:161) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	... 16 common frames omitted
+account-service  | Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'jwtRequestFilter' defined in URL [jar:file:/app/app.jar!/BOOT-INF/classes!/com/banking/account/security/JwtRequestFilter.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'jwtUtil' defined in URL [jar:file:/app/app.jar!/BOOT-INF/lib/common-security-1.0.0.jar!/com/banking/security/JwtUtil.class]: Failed to instantiate [com.banking.security.JwtUtil]: Constructor threw exception
+account-service  | 	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:801) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:240) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1352) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1189) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:560) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:520) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:325) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:323) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:204) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.getOrderedBeansOfType(ServletContextInitializerBeans.java:210) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:173) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:168) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAdaptableBeans(ServletContextInitializerBeans.java:153) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.<init>(ServletContextInitializerBeans.java:86) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.getServletContextInitializerBeans(ServletWebServerApplicationContext.java:261) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.selfInitialize(ServletWebServerApplicationContext.java:235) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.springframework.boot.web.embedded.tomcat.TomcatStarter.onStartup(TomcatStarter.java:52) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:4850) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1332) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1322) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264) ~[na:na]
+account-service  | 	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145) ~[na:na]
+account-service  | 	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:866) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at org.apache.catalina.core.StandardHost.startInternal(StandardHost.java:845) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1332) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1322) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264) ~[na:na]
+account-service  | 	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:75) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145) ~[na:na]
+account-service  | 	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:866) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:240) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at org.apache.catalina.core.StandardService.startInternal(StandardService.java:433) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:917) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:171) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at org.apache.catalina.startup.Tomcat.start(Tomcat.java:488) ~[tomcat-embed-core-10.1.15.jar!/:na]
+account-service  | 	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:123) ~[spring-boot-3.1.5.jar!/:3.1.5]
+account-service  | 	... 21 common frames omitted
+account-service  | Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'jwtUtil' defined in URL [jar:file:/app/app.jar!/BOOT-INF/lib/common-security-1.0.0.jar!/com/banking/security/JwtUtil.class]: Failed to instantiate [com.banking.security.JwtUtil]: Constructor threw exception
+account-service  | 	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:321) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:309) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1352) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1189) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:560) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:520) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:325) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:323) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:199) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1417) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1337) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:910) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:788) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	... 62 common frames omitted
+account-service  | Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [com.banking.security.JwtUtil]: Constructor threw exception
+account-service  | 	at org.springframework.beans.BeanUtils.instantiateClass(BeanUtils.java:224) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:110) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:318) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	... 76 common frames omitted
+account-service  | Caused by: io.jsonwebtoken.security.WeakKeyException: The specified key byte array is 232 bits which is not secure enough for any JWT HMAC-SHA algorithm.  The JWT JWA Specification (RFC 7518, Section 3.2) states that keys used with HMAC-SHA algorithms MUST have a size >= 256 bits (the key size must be greater than or equal to the hash output size).  Consider using the io.jsonwebtoken.security.Keys#secretKeyFor(SignatureAlgorithm) method to create a key guaranteed to be secure enough for your preferred HMAC-SHA algorithm.  See https://tools.ietf.org/html/rfc7518#section-3.2 for more information.
+account-service  | 	at io.jsonwebtoken.security.Keys.hmacShaKeyFor(Keys.java:96) ~[jjwt-api-0.11.5.jar!/:0.11.5]
+account-service  | 	at com.banking.security.JwtUtil.<init>(JwtUtil.java:24) ~[common-security-1.0.0.jar!/:1.0.0]
+account-service  | 	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method) ~[na:na]
+account-service  | 	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77) ~[na:na]
+account-service  | 	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45) ~[na:na]
+account-service  | 	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500) ~[na:na]
+account-service  | 	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481) ~[na:na]
+account-service  | 	at org.springframework.beans.BeanUtils.instantiateClass(BeanUtils.java:211) ~[spring-beans-6.0.13.jar!/:6.0.13]
+account-service  | 	... 78 common frames omitted
+account-service  | 
+account-service  | 
+account-service  |   .   ____          _            __ _ _
+account-service  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+account-service  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+account-service  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+account-service  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+account-service  |  =========|_|==============|___/=/_/_/_/
+account-service  |  :: Spring Boot ::                (v3.1.5)
+account-service  | 
+account-service  | 2026-07-01T18:45:03.571Z  INFO 1 --- [           main] c.b.account.AccountServiceApplication    : Starting AccountServiceApplication v1.0.0 using Java 17.0.19 with PID 1 (/app/app.jar started by root in /app)
+account-service  | 2026-07-01T18:45:03.579Z DEBUG 1 --- [           main] c.b.account.AccountServiceApplication    : Running with Spring Boot v3.1.5, Spring v6.0.13
+account-service  | 2026-07-01T18:45:03.594Z  INFO 1 --- [           main] c.b.account.AccountServiceApplication    : The following 1 profile is active: "docker"
+account-service  | 2026-07-01T18:45:17.197Z  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
