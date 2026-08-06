@@ -1,15 +1,15 @@
 package com.banking.transaction.model;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class AIAnalysisResult {
-
     private String summary;
-
-    public AIAnalysisResult(String summary) {
-        this.summary = summary;
-    }
-
-    public String getSummary() {
-        return summary;
-    }
 
 }

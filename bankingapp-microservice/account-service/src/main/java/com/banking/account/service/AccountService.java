@@ -4,6 +4,9 @@ import com.banking.account.model.Account;
 import com.banking.account.repository.AccountRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -14,10 +17,14 @@ public class AccountService {
     private AccountRepository accountRepository;
 
     public Account createAccount(Account account) {
+        account.setCreatedAt(Instant.now());
+        account.setOpenedAt(Instant.now());
+        account.setUpdatedAt(Instant.now());
+        account.setVersion(1L);
         return accountRepository.save(account);
     }
 
-    public Optional<Account> getAccountById(Long id) {
+    public Optional<Account> getAccountById(String id) {
         return accountRepository.findById(id);
     }
 
@@ -29,19 +36,33 @@ public class AccountService {
         return accountRepository.findAll();
     }
 
-    public Account updateAccount(Long id, Account accountDetails) {
+    public Account updateAccount(String id, Account accountDetails) {
         Optional<Account> account = accountRepository.findById(id);
         if (account.isPresent()) {
             Account acc = account.get();
-            acc.setCustomerName(accountDetails.getCustomerName());
-            acc.setBalance(accountDetails.getBalance());
+
+            /* acc.setAccountNumber(accountDetails.getAccountNumber());
+            acc.setCustomerId(accountDetails.getCustomerId());
+            acc.setCurrency(accountDetails.getCurrency());
             acc.setAccountType(accountDetails.getAccountType());
+            acc.setStatus(accountDetails.getStatus()); */
+
+            acc.setCurrentBalance(accountDetails.getCurrentBalance());
+            acc.setAvailableBalance(accountDetails.getAvailableBalance());
+            acc.setHeldBalance(accountDetails.getHeldBalance());
+
+            /* acc.setBranchCode(accountDetails.getBranchCode());
+            acc.setVersion(accountDetails.getVersion());
+            acc.setOpenedAt(accountDetails.getOpenedAt());
+            acc.setCreatedAt(accountDetails.getCreatedAt()); */
+            acc.setUpdatedAt(accountDetails.getUpdatedAt());
+
             return accountRepository.save(acc);
         }
         return null;
     }
 
-    public boolean deleteAccount(Long id) {
+    public boolean deleteAccount(String id) {
         if (accountRepository.existsById(id)) {
             accountRepository.deleteById(id);
             return true;
@@ -49,13 +70,17 @@ public class AccountService {
         return false;
     }
 
-    public void updateBalance(String accountNumber, Double amount) {
+    public Account updateBalance(String accountNumber, BigDecimal amount) {
         Optional<Account> account = accountRepository.findByAccountNumber(accountNumber);
         if (account.isPresent()) {
             Account acc = account.get();
-            acc.setBalance(acc.getBalance() + amount);
-            accountRepository.save(acc);
+            acc.setCurrentBalance(acc.getCurrentBalance().add(amount));
+            acc.setAvailableBalance(acc.getAvailableBalance().add(amount));
+            acc.setUpdatedAt(Instant.now());
+
+            return accountRepository.save(acc);
         }
+        return null;
     }
 
 }

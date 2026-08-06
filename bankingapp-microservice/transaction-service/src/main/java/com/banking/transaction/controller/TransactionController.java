@@ -1,14 +1,15 @@
 package com.banking.transaction.controller;
 
-import com.banking.transaction.model.AIAnalysisResult;
 import com.banking.transaction.model.Transaction;
-import com.banking.transaction.service.AIAnalysisService;
+import com.banking.transaction.model.TransferRequest;
+import com.banking.transaction.model.TransferResponse;
 import com.banking.transaction.service.TransactionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -19,26 +20,16 @@ public class TransactionController {
     @Autowired
     private TransactionService transactionService;
 
-    @PostMapping
-    public ResponseEntity<Transaction> createTransaction(@RequestBody Transaction transaction) {
-        Transaction createdTransaction = transactionService.createTransaction(transaction);
-        return ResponseEntity.status(HttpStatus.CREATED).body(createdTransaction);
+    @PostMapping("/debit")
+    public ResponseEntity<Transaction> debit(@RequestBody Transaction transaction) {
+        Transaction debit = transactionService.debit(transaction);
+        return ResponseEntity.status(HttpStatus.CREATED).body(debit);
     }
 
-    @PostMapping("/debit/{accountNumber}")
-    public ResponseEntity<Transaction> debit(@PathVariable String accountNumber, 
-                                             @RequestParam Double amount,
-                                             @RequestParam String description) {
-        Transaction transaction = transactionService.debit(accountNumber, amount, description);
-        return ResponseEntity.status(HttpStatus.CREATED).body(transaction);
-    }
-
-    @PostMapping("/credit/{accountNumber}")
-    public ResponseEntity<Transaction> credit(@PathVariable String accountNumber, 
-                                              @RequestParam Double amount,
-                                              @RequestParam String description) {
-        Transaction transaction = transactionService.credit(accountNumber, amount, description);
-        return ResponseEntity.status(HttpStatus.CREATED).body(transaction);
+    @PostMapping("/credit")
+    public ResponseEntity<Transaction> credit(@RequestBody Transaction transaction) {
+        Transaction credit = transactionService.credit(transaction);
+        return ResponseEntity.status(HttpStatus.CREATED).body(credit);
     }
 
     @GetMapping("/history/{accountNumber}")
@@ -48,7 +39,7 @@ public class TransactionController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Transaction> getTransactionById(@PathVariable Long id) {
+    public ResponseEntity<Transaction> getTransactionById(@PathVariable String id) {
         Optional<Transaction> transaction = transactionService.getTransactionById(id);
         return transaction.map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).build());
@@ -58,6 +49,13 @@ public class TransactionController {
     public ResponseEntity<List<Transaction>> getAllTransactions() {
         List<Transaction> transactions = transactionService.getAllTransactions();
         return ResponseEntity.ok(transactions);
+    }
+
+    @PostMapping("/transfer")
+    public ResponseEntity<TransferResponse> transfer(@RequestBody TransferRequest transferRequest) {
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(transactionService.transferAmount(transferRequest));
     }
 
     @GetMapping("/health")

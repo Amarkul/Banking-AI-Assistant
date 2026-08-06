@@ -1,87 +1,54 @@
 package com.banking.transaction.model;
 
-import jakarta.persistence.*;
-import java.time.LocalDateTime;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.*;
+import org.springframework.data.mongodb.core.mapping.Document;
 
-@Entity
-@Table(name = "transactions")
+import java.math.BigDecimal;
+import java.time.Instant;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Document(collection = "transactions")
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class Transaction {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    @Column(nullable = false)
+    private String id;
+    private String transactionId;
+    private String transferId;
     private String accountNumber;
-
-    @Column(nullable = false)
-    private String transactionType;
-
-    @Column(nullable = false)
-    private Double amount;
-
-    @Column(nullable = false)
-    private LocalDateTime transactionDate;
-
-    @Column(nullable = false)
+    private String transactionType; // DEBIT, CREDIT
+    private String status;
+    private BigDecimal amount;
+    private String currency = "INR";
     private String description;
 
-    public Transaction() {}
+    // Client request key: prevents accidental duplicate debit/credit requests.
+    private String idempotencyKey;
 
-    public Transaction(String accountNumber, String transactionType, Double amount, String description) {
-        this.accountNumber = accountNumber;
-        this.transactionType = transactionType;
-        this.amount = amount;
-        this.transactionDate = LocalDateTime.now();
-        this.description = description;
-    }
+    private String referenceNumber;
+    private String channel; // WEB, MOBILE, ATM, BRANCH, SYSTEM
 
-    public Long getId() {
-        return id;
-    }
+    // Useful later for transfers and payments.
+    private String counterpartyAccountNumber;
+    private String counterpartyName;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    private BigDecimal balanceAfterTransaction;
+    private String failureReason;
 
-    public String getAccountNumber() {
-        return accountNumber;
-    }
+    @CreatedDate
+    private Instant createdAt;
 
-    public void setAccountNumber(String accountNumber) {
-        this.accountNumber = accountNumber;
-    }
+    @LastModifiedDate
+    private Instant updatedAt;
 
-    public String getTransactionType() {
-        return transactionType;
-    }
-
-    public void setTransactionType(String transactionType) {
-        this.transactionType = transactionType;
-    }
-
-    public Double getAmount() {
-        return amount;
-    }
-
-    public void setAmount(Double amount) {
-        this.amount = amount;
-    }
-
-    public LocalDateTime getTransactionDate() {
-        return transactionDate;
-    }
-
-    public void setTransactionDate(LocalDateTime transactionDate) {
-        this.transactionDate = transactionDate;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
+    @Version
+    private Long version;
 }

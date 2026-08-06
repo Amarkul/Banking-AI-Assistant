@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -17,14 +18,14 @@ public class AccountController {
     @Autowired
     private AccountService accountService;
 
-    @PostMapping
+    @PostMapping("/create")
     public ResponseEntity<Account> createAccount(@RequestBody Account account) {
         Account createdAccount = accountService.createAccount(account);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdAccount);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Account> getAccountById(@PathVariable Long id) {
+    public ResponseEntity<Account> getAccountById(@PathVariable String id) {
         Optional<Account> account = accountService.getAccountById(id);
         return account.map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).build());
@@ -44,7 +45,7 @@ public class AccountController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Account> updateAccount(@PathVariable Long id, @RequestBody Account accountDetails) {
+    public ResponseEntity<Account> updateAccount(@PathVariable String id, @RequestBody Account accountDetails) {
         Account updatedAccount = accountService.updateAccount(id, accountDetails);
         if (updatedAccount != null) {
             return ResponseEntity.ok(updatedAccount);
@@ -53,7 +54,7 @@ public class AccountController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteAccount(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteAccount(@PathVariable String id) {
         boolean deleted = accountService.deleteAccount(id);
         if (deleted) {
             return ResponseEntity.noContent().build();
@@ -62,9 +63,9 @@ public class AccountController {
     }
 
     @PostMapping("/{accountNumber}/updateBalance")
-    public ResponseEntity<Void> updateBalance(@PathVariable String accountNumber, @RequestParam Double amount) {
-        accountService.updateBalance(accountNumber, amount);
-        return ResponseEntity.ok().build();
+    public ResponseEntity<Account> updateBalance(@PathVariable String accountNumber, @RequestParam BigDecimal amount) {
+        Account account = accountService.updateBalance(accountNumber, amount);
+        return ResponseEntity.ok(account);
     }
 
     @GetMapping("/health")

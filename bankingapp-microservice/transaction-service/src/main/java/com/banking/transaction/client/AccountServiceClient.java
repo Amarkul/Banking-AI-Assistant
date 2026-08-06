@@ -1,5 +1,6 @@
 package com.banking.transaction.client;
 
+import com.banking.transaction.model.AccountBalanceResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,6 +12,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
+
+import java.math.BigDecimal;
 
 //import java.util.Map;
 
@@ -28,28 +31,34 @@ public class AccountServiceClient {
         this.retryTemplate = retryTemplate;
     }
 
-    public boolean updateBalance(String accountNumber, Double amount) { 
+    public AccountBalanceResponse updateBalance(String accountNumber, BigDecimal amount) {
         String url = "http://account-service/api/accounts/" + accountNumber + "/updateBalance?amount=" + amount;
 
         try {
             return retryTemplate.execute(context -> {
-                ResponseEntity<Void> response = restTemplate.exchange(
+                ResponseEntity<AccountBalanceResponse> response = restTemplate.exchange(
                         url,
                         HttpMethod.POST,
                         HttpEntity.EMPTY,
-                        Void.class
+                        AccountBalanceResponse.class
                 );
-                return response.getStatusCode().is2xxSuccessful();
+
+                if (!response.getStatusCode().is2xxSuccessful()
+                        || response.getBody() == null) {
+                    return null;
+                }
+
+                return response.getBody();
             });
         } catch (HttpClientErrorException ex) {
             log.warn("Account service rejected the balance update request: {}", ex.getStatusCode());
-            return false;
+            return null;
         } catch (ResourceAccessException ex) {
             log.warn("Account service was unreachable during balance update: {}", ex.getMessage());
-            return false;
+            return null;
         } catch (Exception ex) {
             log.warn("Unexpected error while updating balance in account service", ex);
-            return false;
+            return null;
         }
     }
 }

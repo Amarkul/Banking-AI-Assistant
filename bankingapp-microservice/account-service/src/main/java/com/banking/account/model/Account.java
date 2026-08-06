@@ -1,74 +1,43 @@
 package com.banking.account.model;
 
-import jakarta.persistence.*;
 
-@Entity
-@Table(name = "accounts")
+import com.fasterxml.jackson.annotation.JsonInclude;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Document(collection = "accounts")
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class Account {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    @Column(nullable = false, unique = true)
+    private String id;
     private String accountNumber;
+    private String customerId;
 
-    @Column(nullable = false)
-    private String customerName;
+    private String currency = "INR";
+    private String accountType; // SAVINGS, CURRENT, SALARY
+    private String status = "ACTIVE"; // ACTIVE, FROZEN, DORMANT, CLOSED
 
-    @Column(nullable = false)
-    private Double balance;
+    private BigDecimal currentBalance = BigDecimal.ZERO;
+    private BigDecimal availableBalance = BigDecimal.ZERO;
+    private BigDecimal heldBalance = BigDecimal.ZERO;
+    private String branchCode;
 
-    @Column(nullable = false)
-    private String accountType;
+    private Instant openedAt;
+    private Instant createdAt;
+    private Instant updatedAt;
 
-    public Account() {}
-
-    public Account(String accountNumber, String customerName, Double balance, String accountType) {
-        this.accountNumber = accountNumber;
-        this.customerName = customerName;
-        this.balance = balance;
-        this.accountType = accountType;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getAccountNumber() {
-        return accountNumber;
-    }
-
-    public void setAccountNumber(String accountNumber) {
-        this.accountNumber = accountNumber;
-    }
-
-    public String getCustomerName() {
-        return customerName;
-    }
-
-    public void setCustomerName(String customerName) {
-        this.customerName = customerName;
-    }
-
-    public Double getBalance() {
-        return balance;
-    }
-
-    public void setBalance(Double balance) {
-        this.balance = balance;
-    }
-
-    public String getAccountType() {
-        return accountType;
-    }
-
-    public void setAccountType(String accountType) {
-        this.accountType = accountType;
-    }
+    private Long version;
 
 }
