@@ -16,6 +16,77 @@ The project has two complementary parts:
   conversational memory, RAG, tool/function calling, MCP, and agent-oriented
   application design.
 
+## Prerequisites
+
+Install or make available the following before running the banking
+microservices on another machine.
+
+| Requirement | Recommended version | Why it is needed |
+|---|---:|---|
+| Git | Current stable version | Clone the repository |
+| JDK | Java 21 | Build and run the Spring Boot services |
+| Maven | 3.9+ | Build the Maven multi-module project; the included Maven Wrapper can also be used per service |
+| MongoDB Community Server | 7.0+ | Stores account and transaction documents |
+| MongoDB Compass | Optional | Inspect and manage local MongoDB data visually |
+| Docker Desktop with Docker Compose | Optional | Run the banking service stack in containers |
+
+The AI application modules also require the following when you choose to run
+them:
+
+| Requirement | Recommended version | Why it is needed |
+|---|---:|---|
+| Ollama | Current stable version | Provides locally hosted LLMs for chat, RAG, tools, memory, and MCP examples |
+| PostgreSQL with pgvector | Current supported version | Required by the RAG examples that use the pgvector vector store |
+
+### Verify the local tools
+
+Run these commands after installation:
+
+```bash
+git --version
+java --version
+mvn --version
+mongod --version
+docker --version       # Optional
+docker compose version # Optional
+ollama --version       # Required only for AI modules
+```
+
+### MongoDB connection
+
+Start MongoDB before starting `account-service` or `transaction-service`. For a
+local installation, the default connection is:
+
+```text
+mongodb://localhost:27017/banking
+```
+
+Configure the same value in each service's `application.properties` file:
+
+```properties
+spring.data.mongodb.uri=mongodb://localhost:27017/banking
+```
+
+If MongoDB runs in Docker, use the database container hostname from the Docker
+network rather than `localhost` inside application containers.
+
+### Local ports
+
+Ensure these ports are free before starting the core banking services:
+
+| Component | Default port |
+|---|---:|
+| Eureka Server | 8761 |
+| API Gateway | 8000 |
+| Account Service | 8001 |
+| Transaction Service | 8002 |
+| Notification Service | 8003 |
+| AI Service | 8084 |
+| MongoDB | 27017 |
+
+Keep secrets, database credentials, and LLM API keys out of Git. Provide them
+through environment variables or local, untracked configuration files.
+
 ## High-level architecture
 
 ```text
