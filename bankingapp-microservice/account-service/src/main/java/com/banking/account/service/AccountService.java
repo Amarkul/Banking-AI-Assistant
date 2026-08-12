@@ -1,6 +1,7 @@
 package com.banking.account.service;
 
 import com.banking.account.model.Account;
+import com.banking.account.model.BalanceResponseDTO;
 import com.banking.account.repository.AccountRepository;
 import org.slf4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -82,8 +83,8 @@ public class AccountService {
     public Account updateBalance(String accountNumber, BigDecimal amount) {
         logger.info("Updating balance for accountNumber: {} with amount: {}", accountNumber, amount);
         Optional<Account> account = accountRepository.findByAccountNumber(accountNumber);
-        if (account.isPresent()) {
-            logger.info("Account found, updating balance for accountNumber: {}", accountNumber);
+        if (account.isPresent() && account.get().getStatus().equalsIgnoreCase("ACTIVE")) {
+            logger.info("Account found and status is ACTIVE, updating balance for accountNumber: {}", accountNumber);
             Account acc = account.get();
             acc.setCurrentBalance(acc.getCurrentBalance().add(amount));
             acc.setAvailableBalance(acc.getAvailableBalance().add(amount));
@@ -94,4 +95,36 @@ public class AccountService {
         return null;
     }
 
+    public Account updateStatus(String accountNumber, String status) {
+
+        logger.info("Updating status for accountNumber: {} to status: {}", accountNumber, status);
+        Optional<Account> account = accountRepository.findByAccountNumber(accountNumber);
+        if (account.isPresent()) {
+            logger.info("Account found, updating status for accountNumber: {}", accountNumber);
+            Account acc = account.get();
+            acc.setStatus(status); // ACTIVE, FROZEN, DORMANT, CLOSED
+            acc.setUpdatedAt(Instant.now());
+
+            return accountRepository.save(acc);
+        }
+        return null;
+    }
+
+    public BalanceResponseDTO getBalance(String accountNumber) {
+
+        logger.info("Fetching balance for accountNumber: {}", accountNumber);
+        Optional<Account> account = accountRepository.findByAccountNumber(accountNumber);
+        if (account.isPresent()) {
+            logger.info("Account found, returning balance for accountNumber: {}", accountNumber);
+            Account acc = account.get();
+            return BalanceResponseDTO.builder()
+                    .currentBalance(acc.getCurrentBalance())
+                    .availableBalance(acc.getAvailableBalance())
+                    .heldBalance(acc.getHeldBalance())
+                    .currency(acc.getCurrency())
+                    .accountNumber(acc.getAccountNumber())
+                    .build();
+        }
+        return null;
+    }
 }

@@ -1,6 +1,7 @@
 package com.banking.account.controller;
 
 import com.banking.account.model.Account;
+import com.banking.account.model.BalanceResponseDTO;
 import com.banking.account.service.AccountService;
 import org.slf4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -76,6 +77,20 @@ public class AccountController {
         Account account = accountService.updateBalance(accountNumber, amount);
         return ResponseEntity.ok(account);
     }
+
+    @PatchMapping("/{accountNumber}/updateStatus")
+    public ResponseEntity<Account> updateStatus(@PathVariable String accountNumber, @RequestParam String status) {
+        logger.info("Updating status for accountNumber: {} to status: {}", accountNumber, status);
+        Account account = accountService.updateStatus(accountNumber, status);
+        return ResponseEntity.ok(account);
+    }
+
+    @GetMapping("/{accountNumber}/balance")
+    public ResponseEntity<BalanceResponseDTO> getBalance(@PathVariable String accountNumber) {
+        logger.info("Fetching balance for accountNumber: {}", accountNumber);
+        return ResponseEntity.ok(accountService.getBalance(accountNumber));
+    }
+
 
     @GetMapping("/health")
     public ResponseEntity<String> health() {
