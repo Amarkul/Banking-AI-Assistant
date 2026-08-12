@@ -1,5 +1,6 @@
 package com.ai.tool.service;
 
+import com.ai.tool.tools.BankingAccountTool;
 import com.ai.tool.tools.CurrentDateTimeTool;
 import com.ai.tool.tools.CurrentPriceTool;
 import com.ai.tool.tools.WeatherTool;
@@ -18,16 +19,20 @@ public class ToolCallService {
     private final CurrentPriceTool currentPriceTool;
     private final WeatherTool weatherTool;
 
+    private final BankingAccountTool bankingAccountTool;
+
     public ToolCallService(ChatClient.Builder chatClientBuilder,
                            CurrentDateTimeTool currentDateTimeTool,
                            CurrentPriceTool currentPriceTool,
-                           WeatherTool weatherTool) {
+                           WeatherTool weatherTool,
+                           BankingAccountTool bankingAccountTool) {
         this.chatClient = chatClientBuilder
                 .defaultAdvisors(new SimpleLoggerAdvisor())
                 .build();
         this.currentDateTimeTool = currentDateTimeTool;
         this.currentPriceTool = currentPriceTool;
         this.weatherTool = weatherTool;
+        this.bankingAccountTool = bankingAccountTool;
     }
 
     public String callLlmWithTool(String userInput) {
@@ -35,7 +40,7 @@ public class ToolCallService {
         return chatClient.prompt()
                 .system(SYSTEM_PROMPT)
                 .user(userInput)
-                .tools(currentDateTimeTool, currentPriceTool, weatherTool)
+                .tools(currentDateTimeTool, currentPriceTool, weatherTool, bankingAccountTool)
                 .call()
                 .content();
     }

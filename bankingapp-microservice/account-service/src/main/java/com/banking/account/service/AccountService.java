@@ -1,6 +1,7 @@
 package com.banking.account.service;
 
 import com.banking.account.model.Account;
+import com.banking.account.model.AccountStatusResponse;
 import com.banking.account.model.BalanceResponseDTO;
 import com.banking.account.repository.AccountRepository;
 import org.slf4j.Logger;
@@ -123,6 +124,20 @@ public class AccountService {
                     .heldBalance(acc.getHeldBalance())
                     .currency(acc.getCurrency())
                     .accountNumber(acc.getAccountNumber())
+                    .build();
+        }
+        return null;
+    }
+
+    public AccountStatusResponse getStatus(String accountNumber) {
+        logger.info("Fetching status for accountNumber: {}", accountNumber);
+        Optional<Account> account = accountRepository.findByAccountNumber(accountNumber);
+        if (account.isPresent()) {
+            logger.info("Account found, returning status for accountNumber: {}", accountNumber);
+            Account acc = account.get();
+            return AccountStatusResponse.builder()
+                    .accountNumber(acc.getAccountNumber())
+                    .status(acc.getStatus())
                     .build();
         }
         return null;

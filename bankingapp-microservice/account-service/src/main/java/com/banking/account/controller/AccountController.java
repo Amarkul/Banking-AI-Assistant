@@ -1,6 +1,7 @@
 package com.banking.account.controller;
 
 import com.banking.account.model.Account;
+import com.banking.account.model.AccountStatusResponse;
 import com.banking.account.model.BalanceResponseDTO;
 import com.banking.account.service.AccountService;
 import org.slf4j.Logger;
@@ -83,6 +84,13 @@ public class AccountController {
         logger.info("Updating status for accountNumber: {} to status: {}", accountNumber, status);
         Account account = accountService.updateStatus(accountNumber, status);
         return ResponseEntity.ok(account);
+    }
+
+    @GetMapping("/{accountNumber}/getStatus")
+    public ResponseEntity<AccountStatusResponse> getStatus(@PathVariable String accountNumber) {
+        logger.info("Fetching status for accountNumber: {}", accountNumber);
+        AccountStatusResponse status = accountService.getStatus(accountNumber);
+        return ResponseEntity.ok(status);
     }
 
     @GetMapping("/{accountNumber}/balance")
